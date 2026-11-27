@@ -1,0 +1,36 @@
+name: Build Mini Kasir
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Files
+        run: dir
+
+      - name: Compile C++
+        run: g++ main.cpp -o Mini-Kasir.exe -std=c++17
+        shell: bash
+
+      - name: Check EXE
+        run: |
+          if (!(Test-Path "Mini-Kasir.exe")) {
+            Write-Error "File EXE tidak ditemukan!"
+          }
+        shell: pwsh
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mini-Kasir
+          path: Mini-Kasir.exe
+          if-no-files-found: error
